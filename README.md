@@ -20,26 +20,12 @@ This project demonstrates a microservices-based application with three independe
 ## 🏗️ Architecture
 
 ```
-┌─────────────────┐         ┌──────────────────────────────────┐
-│                 │         │           RabbitMQ               │
-│   UserService   │────────▶│        (Fanout Exchange)         │
-│   (Port 8080)   │ publish │         "user_exchange"          │
-│                 │         └──────────────┬───────────────────┘
-└─────────────────┘                        │
-                                          │ broadcast
-                         ┌─────────────────┼─────────────────┐
-                         │                 │                 │
-                         ▼                 ▼                 │
-              ┌──────────────────┐ ┌──────────────────┐      │
-              │   email_queue    │ │    log_queue     │      │
-              └────────┬─────────┘ └────────┬─────────┘      │
-                       │                    │                │
-                       ▼                    ▼                │
-              ┌──────────────────┐ ┌──────────────────┐      │
-              │  EmailService    │ │   LogService     │      │
-              │   (Port 8082)    │ │   (Port 8081)    │      │
-              └──────────────────┘ └──────────────────┘      │
-```
+Register Service (Producer)
+        ↓
+SNS Topic: user-registered
+        ↓
+email-queue (SQS) → Email Service
+notification-queue (SQS) → Notification Service
 
 ### Message Flow
 

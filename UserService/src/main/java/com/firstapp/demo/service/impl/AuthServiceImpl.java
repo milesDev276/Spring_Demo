@@ -6,6 +6,7 @@ import com.firstapp.demo.dto.RegisterRequest;
 import com.firstapp.demo.entity.User;
 import com.firstapp.demo.event.RegisterEvent;
 import com.firstapp.demo.payload.response.RegisterResponse;
+import com.firstapp.demo.producer.UserEventPublisher;
 import com.firstapp.demo.repository.UserRepository;
 import com.firstapp.demo.service.AuthService;
 
@@ -16,14 +17,15 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class AuthServiceImpl implements AuthService {
-    private final RabbitTemplate rabbitTemplate;
     private final UserRepository userRepository;
+
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private UserEventPublisher userEventPublisher;
 
-    public AuthServiceImpl(UserRepository userRepository, RabbitTemplate rabbitTemplate) {
+    public AuthServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
-        this.rabbitTemplate = rabbitTemplate;
     }
 
     @Override
@@ -41,7 +43,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public RegisterResponse register(RegisterRequest request) {
-        if(userRepository.findByEmail(request.getEmail()).isPresent()) {
+        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
             throw new RuntimeException("Email already exists");
         }
         User user = new User();
@@ -53,19 +55,13 @@ public class AuthServiceImpl implements AuthService {
         user.setName(request.getName());
         userRepository.save(user);
 
-        RegisterEvent event =
-                new RegisterEvent(user.getId(), user.getEmail(), user.getName());
+        RegisterEvent event = new RegisterEvent(user.getId(), user.getEmail(), user.getName());
 
-        rabbitTemplate.convertAndSend(
-                "user_exchange",
-                "",
-                event
-        );
+        userEventPublisher.publish(event);
         return new RegisterResponse(
-            user.getId(),
-            user.getName(),
-            user.getEmail()
-    );
+                user.getId(),
+                user.getName(),
+                user.getEmail());
     }
-    
+
 }
