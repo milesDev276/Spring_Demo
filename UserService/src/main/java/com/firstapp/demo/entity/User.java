@@ -51,6 +51,5 @@
                 this.password = password;
             }
 
-            // getters & setters
             
         }

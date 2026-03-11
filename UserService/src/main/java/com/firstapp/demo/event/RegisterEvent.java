@@ -1,14 +1,16 @@
 package com.firstapp.demo.event;
 
-import java.io.Serializable;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-public class RegisterEvent implements Serializable {
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class RegisterEvent{
+
     private Long userId;
     private String email;
-    private String name;
-    public RegisterEvent(Long userId, String email, String name) {
-        this.userId = userId;
-        this.email = email;
-        this.name = name;
-    }
+    private String name; 
+
 }

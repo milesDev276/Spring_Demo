@@ -1,4 +1,4 @@
-package main.java.com.example.demo.config;
+package com.example.demo.config;
 
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
