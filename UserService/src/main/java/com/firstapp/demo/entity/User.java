@@ -1,55 +1,50 @@
-        package com.firstapp.demo.entity;
+package com.firstapp.demo.entity;
 
-        import jakarta.persistence.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-        @Entity
-        @Table(name = "users") // nên đặt tên table rõ ràng
-        public class User {
+@Document(collection = "users")
+public class User {
 
-            @Id
-            @GeneratedValue(strategy = GenerationType.IDENTITY)
-            private Long id;
+    @Id
+    private String id;
 
-            @Column(nullable = false)
-            private String name;
+    private String name;
 
-            @Column(unique = true)
-            private String email;
-            
-            @Column(nullable = false)
-            private String password;
+    private String email;
 
-            public Long getId() {
-                return id;
-            }
+    private String password;
 
-            public void setId(Long id) {
-                this.id = id;
-            }
+    public String getId() {
+        return id;
+    }
 
-            public String getName() {
-                return name;
-            }
+    public void setId(String id) {
+        this.id = id;
+    }
 
-            public void setName(String name) {
-                this.name = name;
-            }
+    public String getName() {
+        return name;
+    }
 
-            public String getEmail() {
-                return email;
-            }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-            public void setEmail(String email) {
-                this.email = email;
-            }
+    public String getEmail() {
+        return email;
+    }
 
-            public String getPassword() {
-                return password;
-            }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-            public void setPassword(String password) {
-                this.password = password;
-            }
+    public String getPassword() {
+        return password;
+    }
 
-            
-        }
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+}

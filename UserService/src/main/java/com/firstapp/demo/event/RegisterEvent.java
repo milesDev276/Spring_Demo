@@ -1,16 +1,16 @@
-package com.firstapp.demo.event;
+// package com.firstapp.demo.event;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+// import lombok.AllArgsConstructor;
+// import lombok.Data;
+// import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-public class RegisterEvent{
+// @Data
+// @NoArgsConstructor
+// @AllArgsConstructor
+// public class RegisterEvent{
 
-    private Long userId;
-    private String email;
-    private String name; 
+// private String userId;
+// private String email;
+// private String name;
 
-}
+// }

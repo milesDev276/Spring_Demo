@@ -7,10 +7,10 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class RegisterEvent{
+public class RegisterEvent {
 
-    private Long userId;
+    private String userId;
     private String email;
-    private String name; 
+    private String name;
 
 }

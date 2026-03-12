@@ -2,17 +2,25 @@ package com.firstapp.demo.payload.response;
 
 public class RegisterResponse {
 
-    private Long id;
+    private String id;
     private String name;
     private String email;
 
-    public RegisterResponse(Long id, String name, String email) {
+    public RegisterResponse(String id, String name, String email) {
         this.id = id;
         this.name = name;
         this.email = email;
     }
 
-    public Long getId() { return id; }
-    public String getName() { return name; }
-    public String getEmail() { return email; }
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
 }
